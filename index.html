@@ -48,6 +48,34 @@ a{color:#8E4A4A}a:hover{color:#3A1A1E}
 @media (max-width:760px){#heroCarousel{aspect-ratio:4/5!important}#heroCarousel .hc-title{font-size:28px}#heroCarousel .hc-kick{font-size:11px}#heroCarousel .hc-btn{font-size:14px;padding:10px 16px}#heroCarousel .hc-cap{padding:60px 18px 40px;gap:6px}#heroCarousel .hc-dots{left:18px;bottom:16px}}
 @media (prefers-reduced-motion:reduce){#heroCarousel .hc-slide,#heroCarousel .hc-slide img{transition:none}}
 html{scroll-behavior:smooth}
+
+/* ---- hero excitement ---- */
+#top{position:relative;overflow:hidden;background:#2A1215;isolation:isolate}
+#top .hx-photo{position:absolute;inset:-6%;z-index:-3;background:url(images/hero-holiday.jpg) center 35%/cover;animation:hxDrift 28s ease-in-out infinite alternate;will-change:transform}
+#top .hx-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(26,9,12,.95) 0%,rgba(38,12,16,.86) 40%,rgba(42,14,18,.5) 100%),radial-gradient(ellipse at 75% 20%,rgba(255,190,110,.18),transparent 55%)}
+#top .hx-glints{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#top .hx-glints i{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE6B0;box-shadow:0 0 12px 4px rgba(255,214,140,.55);opacity:0;animation:hxTwinkle var(--t,4s) ease-in-out var(--d,0s) infinite}
+@keyframes hxDrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,1.5%)}}
+@keyframes hxTwinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+#top h1 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);animation:hxRise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes hxRise{to{opacity:1;transform:none}}
+#top h1 .glow{background:linear-gradient(100deg,#E4A9A0 0%,#E4A9A0 35%,#FFE3C2 50%,#E4A9A0 65%,#E4A9A0 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hxRise .7s cubic-bezier(.2,.8,.2,1) forwards,hxShine 4.5s ease-in-out 1.6s infinite}
+@keyframes hxShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.hx-fade{opacity:0;transform:translateY(14px);animation:hxRise .7s ease forwards;animation-delay:var(--d,.9s)}
+.hx-chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hx-chip{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hx-live{background:rgba(242,239,234,.12);border:1px solid rgba(242,239,234,.25);color:#F7F2EC}
+.hx-live b{width:9px;height:9px;border-radius:50%;background:#7BCB8C;box-shadow:0 0 0 0 rgba(123,203,140,.7);animation:hxPulse 2s infinite}
+@keyframes hxPulse{70%{box-shadow:0 0 0 10px rgba(123,203,140,0)}100%{box-shadow:0 0 0 0 rgba(123,203,140,0)}}
+.hx-orn{background:#F7F2EC;color:#3A1A1E;border:1px solid #F7F2EC;transition:transform .2s ease,background .2s ease}
+.hx-orn:hover{transform:translateY(-2px);background:#fff;color:#8E1F24}
+.hx-orn em{font-style:normal;color:#B3262C}
+#top .hx-btn{transition:transform .2s ease,box-shadow .2s ease}
+#top .hx-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#heroCarousel{transform:rotate(1.2deg);transition:transform .5s ease}
+#heroCarousel:hover{transform:rotate(0) scale(1.01)}
+@media (max-width:760px){#top .hx-shade{background:linear-gradient(180deg,rgba(26,9,12,.8) 0%,rgba(38,12,16,.93) 55%,rgba(38,12,16,.97) 100%)}#heroCarousel{transform:none}.hx-chip{font-size:12px;padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){#top .hx-photo,#top .hx-glints i,#top h1 .w,#top h1 .glow,.hx-fade,.hx-live b{animation:none!important;opacity:1!important;transform:none!important}#top .hx-glints{display:none}}
 </style>
 </head>
 <body>
@@ -64,7 +92,7 @@ html{scroll-behavior:smooth}
 <!-- Header -->
 <header style="background: #F2EFEA; border-bottom: 1px solid #E2D7CA;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-<a href="#top" aria-label="The Porch Bar home"><img src="images/porch-logo.png" alt="The Porch Bar" style="height: 56px; display: block;"></a>
+<a href="#top" aria-label="The Porch Bar home"><img src="images/porch-logo.png" alt="The Porch Bar" style="height: 68px; display: block;"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 600; font-size: 15px;">
 <a href="menu.html" style="color: #2A1215; text-decoration: none;">Menu</a>
 <a href="#drinks" style="color: #2A1215; text-decoration: none;">Drinks</a>
@@ -77,28 +105,31 @@ html{scroll-behavior:smooth}
 </header>
 
 <!-- Hero -->
-<section id="top" style="background: #3A1A1E; color: #F7F2EC;">
+<section id="top" style="color: #F7F2EC;">
+<div class="hx-photo" aria-hidden="true"></div><div class="hx-shade" aria-hidden="true"></div><div class="hx-glints" aria-hidden="true"></div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px;">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
-<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.3em; color: #D9B48C;">MUKWONAGO, WI</span>
-<h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 96px; line-height: 0.88; letter-spacing: 0.01em;">Good drinks are better with <span style="color: #E4A9A0;">good people</span></h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #EADDD3; max-width: 520px;">Craft cocktails, 21 martinis and cold beer in a 1901 Pabst Hotel building in downtown Mukwonago. Hungry? Order Badger Burger or Marco's Tacos right from your stool.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px;">
-<a href="menu.html" style="background: #F2EFEA; color: #3A1A1E; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 6px;">See the Menu</a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=204A+S+Rochester+St+Mukwonago+WI+53149" target="_blank" rel="noopener" style="border: 2px solid #F2EFEA; color: #F2EFEA; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 6px;">Get Directions</a>
+<div class="hx-chips hx-fade" style="--d:.05s"><span class="hx-chip hx-live"><b></b><span id="heroLive">Open today 3 PM to 9 PM</span></span><a class="hx-chip hx-orn" href="https://www.paypal.com/donate/?hosted_button_id=2LPLNCZGPTG7J" target="_blank" rel="noopener">Hang an ornament for the dogs <em>$10 / $15</em></a></div>
+<span class="hx-fade" style="--d:.1s;font-size: 13px; font-weight: 800; letter-spacing: 0.3em; color: #D9B48C;">MUKWONAGO, WI</span>
+<h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 104px; line-height: 0.88; letter-spacing: 0.01em; text-shadow: 0 4px 30px rgba(0,0,0,.35);" aria-label="Good drinks are better with good people"><span class="w" style="--i:0">Good</span> <span class="w" style="--i:1">drinks</span> <span class="w" style="--i:2">are</span> <span class="w" style="--i:3">better</span> <span class="w" style="--i:4">with</span> <span class="w glow" style="--i:5">good</span> <span class="w glow" style="--i:6">people</span></h1>
+<p class="hx-fade" style="--d:.85s;margin: 0; font-size: 19px; line-height: 1.55; color: #EADDD3; max-width: 520px;">Craft cocktails, 21 martinis and cold beer in a 1901 Pabst Hotel building in downtown Mukwonago. Hungry? Order Badger Burger or Marco's Tacos right from your stool.</p>
+<div class="hx-fade" style="--d:1s;display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px;">
+<a href="menu.html" class="hx-btn" style="background: #F2EFEA; color: #3A1A1E; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 6px;">See the Menu</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=204A+S+Rochester+St+Mukwonago+WI+53149" target="_blank" rel="noopener" class="hx-btn" style="border: 2px solid #F2EFEA; color: #F2EFEA; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 6px;">Get Directions</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; border-top: 1px solid rgba(217,180,140,0.35); padding-top: 22px; max-width: 560px;">
+<div class="hx-fade" style="--d:1.15s;display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; border-top: 1px solid rgba(217,180,140,0.35); padding-top: 22px; max-width: 560px;">
 <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: #D9B48C;">MON TO THU</span><span style="font-size: 16px; font-weight: 600;">3 PM to 9 PM</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: #D9B48C;">FRI AND SAT</span><span style="font-size: 16px; font-weight: 600;">Noon to midnight</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.18em; color: #D9B48C;">SUNDAY</span><span style="font-size: 16px; font-weight: 600;">Noon to 8 PM</span></div>
 </div>
 </div>
 <figure id="heroCarousel" aria-roledescription="carousel" aria-label="Photos and event booking" style="flex: 1 1 440px; min-width: 0; margin: 0; position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.35); background:#2A1215;">
-<div class="hc-slide on" aria-hidden="false"><img src="images/hero-guests.jpg" alt="Guests toasting at the bar" style="object-position:center 40%"><div class="hc-cap"><span class="hc-kick">ON THE WINTER MENU</span><span class="hc-title">Four new winter drinks are pouring</span><a href="menu.html" class="hc-btn hc-ghost">See the Menu</a></div></div>
+<div class="hc-slide on" aria-hidden="false"><img src="images/santa.jpg" alt="Santa decorations inside The Porch Bar" style="object-position:center 20%"><div class="hc-cap"><span class="hc-kick">THE DECORATIONS ARE UP</span><span class="hc-title">Hang an ornament on our ceiling for Hoovers Hause All Dog Rescue</span><a href="https://www.paypal.com/donate/?hosted_button_id=2LPLNCZGPTG7J" target="_blank" rel="noopener" class="hc-btn">Sponsor One: $10 or $15</a></div></div>
+<div class="hc-slide" aria-hidden="true"><img src="images/hero-guests.jpg" alt="Guests toasting at the bar" style="object-position:center 40%"><div class="hc-cap"><span class="hc-kick">ON THE WINTER MENU</span><span class="hc-title">Four new winter drinks are pouring</span><a href="menu.html" class="hc-btn hc-ghost">See the Menu</a></div></div>
 <div class="hc-slide" aria-hidden="true"><img src="images/crew.jpg" alt="A group of friends celebrating at The Porch Bar" style="object-position:center 35%" loading="lazy"><div class="hc-cap"><span class="hc-kick">BIRTHDAYS AND GIRLS’ NIGHTS</span><span class="hc-title">Your party. Our bar.</span><a href="tel:+12623783001" class="hc-btn">Book an Event</a></div></div>
 <div class="hc-slide" aria-hidden="true"><img src="images/hero-bar.jpg" alt="A busy night at The Porch Bar" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">WORK PARTIES AND HOLIDAY NIGHTS</span><span class="hc-title">Holiday parties start here</span><a href="tel:+12623783001" class="hc-btn">Book an Event</a></div></div>
 <div class="hc-slide" aria-hidden="true"><img src="images/pabst-1901.jpg" alt="The 1901 Pabst Hotel building" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">SHOWERS, REUNIONS AND REHEARSALS</span><span class="hc-title">Celebrate in a building with 125 years of stories</span><a href="tel:+12623783001" class="hc-btn">Book an Event</a></div></div>
-<div class="hc-dots"><button type="button" aria-label="Show slide 1" class="on"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button></div>
+<div class="hc-dots"><button type="button" aria-label="Show slide 1" class="on"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button><button type="button" aria-label="Show slide 5"></button></div>
 </figure>
 </div>
 </section>
@@ -149,7 +180,7 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E5D6CC; max-width: 520px;">Grab a drink at the bar and order food from our neighbors while you're here. Dinner and drinks without changing seats.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
 <div style="background: #F2EFEA; color: #2A1215; border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px;"><div style="background: #0D0B0B; border-radius: 8px; padding: 8px 10px; flex: none;"><img src="images/badger-logo.png" alt="Badger Burger" style="height: 44px; display: block;"></div><div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 16px;">Badger Burger</strong><span style="font-size: 14px; color: #5C4245;">Burgers, wings, curds and pretzels</span></div></div>
-<div style="background: #F2EFEA; color: #2A1215; border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px;"><div style="background: #8E4A4A; color: #FFFFFF; border-radius: 8px; width: 64px; height: 60px; flex: none; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 22px; line-height: 0.9; text-align: center;">MARCO'S</div><div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 16px;">Marco's Tacos</strong><span style="font-size: 14px; color: #5C4245;">Tacos from the food truck</span></div></div>
+<div style="background: #F2EFEA; color: #2A1215; border-radius: 10px; padding: 20px; display: flex; align-items: center; gap: 16px;"><img src="images/marcos-logo.png" alt="Marco's Tacos" style="height: 64px; width: 64px; flex: none; display: block; border-radius: 50%;"><div style="display: flex; flex-direction: column; gap: 2px;"><strong style="font-size: 16px;">Marco's Tacos</strong><span style="font-size: 14px; color: #5C4245;">Tacos from the food truck</span></div></div>
 </div>
 </div>
 </div>
@@ -228,8 +259,11 @@ html{scroll-behavior:smooth}
 var h=[[12,20],[15,21],[15,21],[15,21],[15,21],[12,24],[12,24]];
 var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
 var d=h[n.getDay()],hr=n.getHours()+n.getMinutes()/60,f=function(x){return x===12?'noon':x===24?'midnight':(x>12?x-12:x)+' PM'};
-var open=hr>=d[0]&&hr<d[1];el.textContent=(open?'Open now until ':'Open today ')+(open?f(d[1]):f(d[0])+' to '+f(d[1]));
+var md=(n.getMonth()+1)+'-'+n.getDate(),closed=(md==='12-24'||md==='12-25');if(md==='12-31')d=[15,25];f=function(x){return x===12?'noon':x===24?'midnight':x===25?'1 AM':(x>12?x-12:x)+' PM'};var open=!closed&&hr>=d[0]&&hr<d[1];var txt=closed?'Closed today. Merry Christmas!':(open?'Open now until '+f(d[1]):'Open today '+f(d[0])+' to '+f(d[1]));el.textContent=txt;var hl=document.getElementById('heroLive');if(hl){hl.textContent=txt;if(!open)hl.previousElementSibling.style.background='#D9B48C';}
 var dot=document.getElementById('dot');if(dot)dot.style.background=open?'#7BCB8C':'#D9B48C';})();
+</script>
+<script>
+(function(){var g=document.querySelector('#top .hx-glints');if(!g)return;for(var k=0;k<26;k++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.top=(Math.random()*70)+'%';e.style.setProperty('--d',(Math.random()*5).toFixed(2)+'s');e.style.setProperty('--t',(3+Math.random()*3).toFixed(2)+'s');var z=2+Math.random()*5;e.style.width=e.style.height=z+'px';g.appendChild(e);}})();
 </script>
 <script>
 (function(){var c=document.getElementById('heroCarousel');if(!c)return;
