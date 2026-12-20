@@ -77,6 +77,40 @@ html{scroll-behavior:smooth}
 #heroCarousel:hover{transform:rotate(0) scale(1.01)}
 @media (max-width:760px){#top .hx-shade{background:linear-gradient(180deg,rgba(26,9,12,.8) 0%,rgba(38,12,16,.93) 55%,rgba(38,12,16,.97) 100%)}#heroCarousel{transform:none}.hx-chip{font-size:12px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){#top .hx-photo,#top .hx-glints i,#top h1 .w,#top h1 .glow,.hx-fade,.hx-live b{animation:none!important;opacity:1!important;transform:none!important}#top .hx-glints{display:none}}
+
+/* ---- party inquiry form ---- */
+#partyModal{font-family:Inter,system-ui,sans-serif;position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto;background:rgba(26,9,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#partyModal.open{display:flex}
+.pm-card{position:relative;width:100%;max-width:640px;background:#F7F2EC;color:#2A1215;border-radius:14px;padding:34px 30px 30px;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pmIn .3s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pm-x{position:absolute;top:12px;right:14px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:#5C4245;cursor:pointer;border-radius:50%}
+.pm-x:hover{background:#EADDD3}
+.pm-kick{font-size:12px;font-weight:800;letter-spacing:.3em;color:#8E4A4A}
+.pm-card h2{margin:6px 0 6px;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:52px;line-height:.92;color:#3A1A1E}
+.pm-sub{margin:0 0 22px;font-size:15px;line-height:1.5;color:#5C4245}
+.pm-locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.pm-loc{position:relative;cursor:pointer}
+.pm-loc input{position:absolute;opacity:0;pointer-events:none}
+.pm-loc span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;padding:12px 8px;border:2px solid #E2D7CA;border-radius:10px;background:#fff;text-align:center;font-weight:700;font-size:14px;line-height:1.2;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pm-loc img{height:44px;max-width:100%;object-fit:contain}
+.pm-loc:hover span{border-color:#C9A88A}
+.pm-loc input:checked+span{border-color:#8E4A4A;box-shadow:0 0 0 3px rgba(142,74,74,.18);transform:translateY(-1px)}
+.pm-loc input:focus-visible+span{outline:3px solid #8E4A4A;outline-offset:2px}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pm-f{display:flex;flex-direction:column;gap:6px}
+.pm-f.full{grid-column:1/-1}
+.pm-f label,.pm-legend{font-size:13px;font-weight:700;color:#3A1A1E}
+.pm-f input,.pm-f select,.pm-f textarea{font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid #D6C7B6;border-radius:8px;background:#fff;color:#2A1215;width:100%;box-sizing:border-box}
+.pm-f input:focus,.pm-f select:focus,.pm-f textarea:focus{outline:none;border-color:#8E4A4A;box-shadow:0 0 0 3px rgba(142,74,74,.15)}
+.pm-f textarea{min-height:96px;resize:vertical}
+.pm-send{margin-top:20px;width:100%;padding:16px;border:0;border-radius:8px;background:#8E4A4A;color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:background .15s}
+.pm-send:hover{background:#7A3C3C}.pm-send:disabled{opacity:.6;cursor:wait}
+.pm-note{margin:12px 0 0;font-size:13px;color:#7A6265;text-align:center}
+.pm-err{display:none;margin-top:12px;padding:12px;border-radius:8px;background:#FBE3E1;color:#8E1F24;font-size:14px}
+.pm-done{display:none;text-align:center;padding:30px 6px 10px}
+.pm-done h2{font-size:56px}
+.pm-hp{position:absolute;left:-9999px}
+@media (max-width:560px){.pm-card{padding:30px 18px 22px}.pm-card h2{font-size:44px}.pm-grid{grid-template-columns:1fr}.pm-locs{gap:8px}.pm-loc span{min-height:104px;font-size:13px}.pm-loc img{height:36px}}
 </style>
 </head>
 <body>
@@ -127,9 +161,9 @@ html{scroll-behavior:smooth}
 <figure id="heroCarousel" aria-roledescription="carousel" aria-label="Photos and event booking" style="flex: 1 1 440px; min-width: 0; margin: 0; position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.35); background:#2A1215;">
 <div class="hc-slide on" aria-hidden="false"><img src="images/santa.jpg" alt="Santa decorations inside The Porch Bar" style="object-position:center 20%"><div class="hc-cap"><span class="hc-kick">THE DECORATIONS ARE UP</span><span class="hc-title">Hang an ornament on our ceiling for Hoovers Hause All Dog Rescue</span><a href="https://www.paypal.com/donate/?hosted_button_id=2LPLNCZGPTG7J" target="_blank" rel="noopener" class="hc-btn">Sponsor One: $10 or $15</a></div></div>
 <div class="hc-slide" aria-hidden="true"><img src="images/hero-guests.jpg" alt="Guests toasting at the bar" style="object-position:center 40%"><div class="hc-cap"><span class="hc-kick">ON THE WINTER MENU</span><span class="hc-title">Four new winter drinks are pouring</span><a href="menu.html" class="hc-btn hc-ghost">See the Menu</a></div></div>
-<div class="hc-slide" aria-hidden="true"><img src="images/crew.jpg" alt="A group of friends celebrating at The Porch Bar" style="object-position:center 35%" loading="lazy"><div class="hc-cap"><span class="hc-kick">BIRTHDAYS AND GIRLS’ NIGHTS</span><span class="hc-title">Your party. Our bar.</span><a href="mailto:jndkuka@gmail.com,mrmark4729@gmail.com?subject=Party%20Inquiry%20-%20The%20Porch%20Bar&amp;body=Hi%20June%2C%0A%0AI%20would%20like%20to%20plan%20a%20party%20at%20The%20Porch%20Bar.%0A%0AName%3A%0APhone%3A%0ADate%3A%0AStart%20time%3A%0ANumber%20of%20guests%3A%0AOccasion%3A%0AWhich%20space%20%28The%20Porch%20Bar%20or%20Studio%20Martini%20Lounge%29%3A%0AAnything%20else%20we%20should%20know%3A%0A%0AThanks%21" class="hc-btn">Plan a Party</a></div></div>
-<div class="hc-slide" aria-hidden="true"><img src="images/hero-bar.jpg" alt="A busy night at The Porch Bar" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">WORK PARTIES AND HOLIDAY NIGHTS</span><span class="hc-title">Holiday parties start here</span><a href="mailto:jndkuka@gmail.com,mrmark4729@gmail.com?subject=Party%20Inquiry%20-%20The%20Porch%20Bar&amp;body=Hi%20June%2C%0A%0AI%20would%20like%20to%20plan%20a%20party%20at%20The%20Porch%20Bar.%0A%0AName%3A%0APhone%3A%0ADate%3A%0AStart%20time%3A%0ANumber%20of%20guests%3A%0AOccasion%3A%0AWhich%20space%20%28The%20Porch%20Bar%20or%20Studio%20Martini%20Lounge%29%3A%0AAnything%20else%20we%20should%20know%3A%0A%0AThanks%21" class="hc-btn">Plan a Party</a></div></div>
-<div class="hc-slide" aria-hidden="true"><img src="images/pabst-1901.jpg" alt="The 1901 Pabst Hotel building" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">SHOWERS, REUNIONS AND REHEARSALS</span><span class="hc-title">Celebrate in a building with 125 years of stories</span><a href="mailto:jndkuka@gmail.com,mrmark4729@gmail.com?subject=Party%20Inquiry%20-%20The%20Porch%20Bar&amp;body=Hi%20June%2C%0A%0AI%20would%20like%20to%20plan%20a%20party%20at%20The%20Porch%20Bar.%0A%0AName%3A%0APhone%3A%0ADate%3A%0AStart%20time%3A%0ANumber%20of%20guests%3A%0AOccasion%3A%0AWhich%20space%20%28The%20Porch%20Bar%20or%20Studio%20Martini%20Lounge%29%3A%0AAnything%20else%20we%20should%20know%3A%0A%0AThanks%21" class="hc-btn">Plan a Party</a></div></div>
+<div class="hc-slide" aria-hidden="true"><img src="images/crew.jpg" alt="A group of friends celebrating at The Porch Bar" style="object-position:center 35%" loading="lazy"><div class="hc-cap"><span class="hc-kick">BIRTHDAYS AND GIRLS’ NIGHTS</span><span class="hc-title">Your party. Our bar.</span><a href="#party" data-party class="hc-btn">Plan a Party</a></div></div>
+<div class="hc-slide" aria-hidden="true"><img src="images/hero-bar.jpg" alt="A busy night at The Porch Bar" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">WORK PARTIES AND HOLIDAY NIGHTS</span><span class="hc-title">Holiday parties start here</span><a href="#party" data-party class="hc-btn">Plan a Party</a></div></div>
+<div class="hc-slide" aria-hidden="true"><img src="images/pabst-1901.jpg" alt="The 1901 Pabst Hotel building" style="object-position:center 50%" loading="lazy"><div class="hc-cap"><span class="hc-kick">SHOWERS, REUNIONS AND REHEARSALS</span><span class="hc-title">Celebrate in a building with 125 years of stories</span><a href="#party" data-party class="hc-btn">Plan a Party</a></div></div>
 <div class="hc-dots"><button type="button" aria-label="Show slide 1" class="on"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button><button type="button" aria-label="Show slide 5"></button></div>
 </figure>
 </div>
@@ -213,7 +247,7 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A3033;">Cocktails and craft beer at The Porch Bar, martinis next door in the Studio Martini Lounge. Birthdays, girls' nights, work friends or just because, there's room for your whole group.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
 <a href="#visit" style="background: #8E4A4A; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 15px 24px; border-radius: 6px;">Plan your night</a>
-<a href="mailto:jndkuka@gmail.com,mrmark4729@gmail.com?subject=Party%20Inquiry%20-%20The%20Porch%20Bar&amp;body=Hi%20June%2C%0A%0AI%20would%20like%20to%20plan%20a%20party%20at%20The%20Porch%20Bar.%0A%0AName%3A%0APhone%3A%0ADate%3A%0AStart%20time%3A%0ANumber%20of%20guests%3A%0AOccasion%3A%0AWhich%20space%20%28The%20Porch%20Bar%20or%20Studio%20Martini%20Lounge%29%3A%0AAnything%20else%20we%20should%20know%3A%0A%0AThanks%21" style="border: 2px solid #3A1A1E; color: #3A1A1E; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 6px;">Ask About Parties</a>
+<a href="#party" data-party style="border: 2px solid #3A1A1E; color: #3A1A1E; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 6px;">Ask About Parties</a>
 </div>
 </div>
 </div>
@@ -239,7 +273,7 @@ html{scroll-behavior:smooth}
 <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.3em; color: #8E4A4A;">GET IN TOUCH</span>
 <span style="font-size: 16px; font-weight: 600;">(262) 378-3001</span>
 <span style="font-size: 16px;">info@theporch-bar.com</span>
-<span style="font-size: 15px; color: #5C4245;">Parties and events: <a href="mailto:jndkuka@gmail.com,mrmark4729@gmail.com?subject=Party%20Inquiry%20-%20The%20Porch%20Bar&amp;body=Hi%20June%2C%0A%0AI%20would%20like%20to%20plan%20a%20party%20at%20The%20Porch%20Bar.%0A%0AName%3A%0APhone%3A%0ADate%3A%0AStart%20time%3A%0ANumber%20of%20guests%3A%0AOccasion%3A%0AWhich%20space%20%28The%20Porch%20Bar%20or%20Studio%20Martini%20Lounge%29%3A%0AAnything%20else%20we%20should%20know%3A%0A%0AThanks%21" style="color: #8E4A4A; font-weight: 700;">email June</a></span>
+<span style="font-size: 15px; color: #5C4245;">Parties and events: <a href="#party" data-party style="color: #8E4A4A; font-weight: 700;">request a date</a></span>
 <div style="display: flex; gap: 10px; margin-top: 6px;">
 <a href="https://www.facebook.com/Theporchbar.mukwonago" target="_blank" rel="noopener" style="border: 1.5px solid #3A1A1E; color: #3A1A1E; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px;">Facebook</a>
 <a href="https://www.instagram.com/theporchbar204/" target="_blank" rel="noopener" style="border: 1.5px solid #3A1A1E; color: #3A1A1E; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px;">Instagram</a>
@@ -276,6 +310,69 @@ function start(){clearInterval(t);t=setInterval(function(){if(!paused)go(i+1)},3
 dt.forEach(function(b,k){b.addEventListener('click',function(){go(k);start();});});
 c.addEventListener('mouseenter',function(){paused=true});c.addEventListener('mouseleave',function(){paused=false});
 start();})();
+</script>
+
+<!-- Party inquiry form -->
+<div id="partyModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+<div class="pm-card">
+<button type="button" class="pm-x" aria-label="Close" data-close>&times;</button>
+<form id="partyForm" novalidate>
+<div class="pm-kick">PARTIES AND EVENTS</div>
+<h2 id="pmTitle">Plan your party</h2>
+<p class="pm-sub">Tell us a little about your event and June will get back to you to set it up.</p>
+<div class="pm-legend" id="pmLocLbl" style="margin-bottom:8px;">Where would you like to host it?</div>
+<div class="pm-locs" role="radiogroup" aria-labelledby="pmLocLbl">
+<label class="pm-loc"><input type="radio" name="Location" value="The Porch Bar" required><span><img src="images/porch-logo.png" alt="">The Porch Bar</span></label>
+<label class="pm-loc"><input type="radio" name="Location" value="Studio Martini Lounge"><span><img src="images/studio-martini-logo.png" alt="">Studio Martini Lounge</span></label>
+<label class="pm-loc"><input type="radio" name="Location" value="Badger Burger"><span><img src="images/badger-logo.png" alt="" style="background:#0D0B0B;border-radius:6px;padding:4px 6px;box-sizing:content-box;height:36px">Badger Burger</span></label>
+</div>
+<div class="pm-grid">
+<div class="pm-f"><label for="pmName">Your name</label><input id="pmName" name="Name" autocomplete="name" required></div>
+<div class="pm-f"><label for="pmPhone">Phone</label><input id="pmPhone" name="Phone" type="tel" autocomplete="tel" required></div>
+<div class="pm-f full"><label for="pmEmail">Email</label><input id="pmEmail" name="email" type="email" autocomplete="email" required></div>
+<div class="pm-f"><label for="pmDate">Date</label><input id="pmDate" name="Date" type="date" required></div>
+<div class="pm-f"><label for="pmTime">Start time</label><input id="pmTime" name="Start time" type="time" required></div>
+<div class="pm-f"><label for="pmGuests">Number of guests</label><input id="pmGuests" name="Guests" type="number" min="1" max="300" inputmode="numeric" required></div>
+<div class="pm-f"><label for="pmOcc">Occasion</label><select id="pmOcc" name="Occasion" required><option value="">Choose one</option><option>Birthday</option><option>Girls' night</option><option>Work or holiday party</option><option>Shower</option><option>Rehearsal dinner</option><option>Reunion</option><option>Anniversary</option><option>Celebration of life</option><option>Other</option></select></div>
+<div class="pm-f full"><label for="pmNotes">Anything else we should know?</label><textarea id="pmNotes" name="Details" placeholder="Food, drinks, budget, special requests"></textarea></div>
+</div>
+<input type="text" name="_honey" class="pm-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="pm-send">Send My Request</button>
+<div class="pm-err" id="pmErr" role="alert"></div>
+<p class="pm-note">Sending this does not book the space yet. We will reach out to confirm.</p>
+</form>
+<div class="pm-done" id="pmDone" role="status">
+<div class="pm-kick">REQUEST SENT</div>
+<h2>Cheers!</h2>
+<p class="pm-sub" style="margin:0 auto 20px;max-width:420px;">Thanks for thinking of us. June will reach out soon to talk details.</p>
+<button type="button" class="pm-send" style="max-width:240px;margin:0 auto;display:block" data-close>Close</button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var m=document.getElementById('partyModal'),f=document.getElementById('partyForm'),done=document.getElementById('pmDone'),err=document.getElementById('pmErr'),last=null;
+var d=document.getElementById('pmDate');d.min=new Date().toISOString().slice(0,10);
+function open(e){if(e)e.preventDefault();last=document.activeElement;f.style.display='';done.style.display='none';err.style.display='none';m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(function(){var r=f.querySelector('input[name=Location]');r&&r.focus();},50);}
+function close(){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();if(location.hash==='#party')history.replaceState(null,'',location.pathname);}
+document.querySelectorAll('[data-party]').forEach(function(a){a.addEventListener('click',open);});
+m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close);});
+m.addEventListener('click',function(e){if(e.target===m)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+if(location.hash==='#party')open();
+f.addEventListener('submit',function(e){
+e.preventDefault();err.style.display='none';
+if(!f.checkValidity()){var bad=f.querySelector(':invalid');err.textContent=bad&&bad.name==='Location'?'Please pick where you would like to host your event.':'Please fill in all the fields so June has what she needs.';err.style.display='block';bad&&bad.focus();return;}
+var btn=f.querySelector('.pm-send');btn.disabled=true;btn.textContent='Sending...';
+var data=Object.fromEntries(new FormData(f).entries());
+data._subject='Party Request: '+data.Location+' on '+data.Date+' ('+data.Guests+' guests)';
+data._cc='mrmark4729@gmail.com';data._template='table';data._captcha='false';
+fetch('https://formsubmit.co/ajax/jndkuka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json();}).then(function(j){if(j.success==='true'||j.success===true){f.reset();f.style.display='none';done.style.display='block';}else{throw new Error(j.message||'fail');}})
+.catch(function(){err.textContent='Something went wrong sending your request. Please try again, or call us at (262) 378-3001.';err.style.display='block';})
+.finally(function(){btn.disabled=false;btn.textContent='Send My Request';});
+});
+})();
 </script>
 </body>
 </html>
