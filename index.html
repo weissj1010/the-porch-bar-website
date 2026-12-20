@@ -90,7 +90,9 @@ html{scroll-behavior:smooth}
 .pm-kick{font-size:12px;font-weight:800;letter-spacing:.3em;color:#8E4A4A}
 .pm-card h2{margin:6px 0 6px;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:52px;line-height:.92;color:#3A1A1E}
 .pm-sub{margin:0 0 22px;font-size:15px;line-height:1.5;color:#5C4245}
-.pm-locs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.pm-locs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.pm-vic{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:17px;line-height:1;color:#2f6f6a;height:44px;display:flex;align-items:center;text-align:center}
+.pm-town{display:block;font-weight:500;font-size:11px;color:#8a7a72;margin-top:-4px}
 .pm-loc{position:relative;cursor:pointer}
 .pm-loc input{position:absolute;opacity:0;pointer-events:none}
 .pm-loc span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;padding:12px 8px;border:2px solid #E2D7CA;border-radius:10px;background:#fff;text-align:center;font-weight:700;font-size:14px;line-height:1.2;transition:border-color .15s,box-shadow .15s,transform .15s}
@@ -112,7 +114,7 @@ html{scroll-behavior:smooth}
 .pm-done{display:none;text-align:center;padding:30px 6px 10px}
 .pm-done h2{font-size:56px}
 .pm-hp{position:absolute;left:-9999px}
-@media (max-width:560px){.pm-card{padding:30px 18px 22px}.pm-card h2{font-size:44px}.pm-grid{grid-template-columns:1fr}.pm-locs{gap:8px}.pm-loc span{min-height:104px;font-size:13px}.pm-loc img{height:36px}}
+@media (max-width:560px){.pm-card{padding:30px 18px 22px}.pm-card h2{font-size:44px}.pm-grid{grid-template-columns:1fr}.pm-locs{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pm-vic{height:36px;font-size:15px}.pm-loc span{min-height:104px;font-size:13px}.pm-loc img{height:36px}}
 </style>
 </head>
 <body>
@@ -322,12 +324,13 @@ start();})();
 <form id="partyForm" novalidate>
 <div class="pm-kick">PARTIES AND EVENTS</div>
 <h2 id="pmTitle">Plan your party</h2>
-<p class="pm-sub">Tell us a little about your event and June will get back to you to set it up.</p>
+<p class="pm-sub">Tell us a little about your event and our events team will get back to you to set it up.</p>
 <div class="pm-legend" id="pmLocLbl" style="margin-bottom:8px;">Where would you like to host it?</div>
 <div class="pm-locs" role="radiogroup" aria-labelledby="pmLocLbl">
 <label class="pm-loc"><input type="radio" name="Location" value="The Porch Bar" required><span><img src="images/porch-logo.png" alt="">The Porch Bar</span></label>
 <label class="pm-loc"><input type="radio" name="Location" value="Studio Martini Lounge"><span><img src="images/studio-martini-logo.png" alt="">Studio Martini Lounge</span></label>
 <label class="pm-loc"><input type="radio" name="Location" value="Badger Burger"><span><img src="images/badger-logo.png" alt="" style="background:#0D0B0B;border-radius:6px;padding:4px 6px;box-sizing:content-box;height:36px">Badger Burger</span></label>
+<label class="pm-loc"><input type="radio" name="Location" value="The Victorian"><span><b class="pm-vic">The<br>Victorian</b>The Victorian<small class="pm-town">Richfield</small></span></label>
 </div>
 <div class="pm-grid">
 <div class="pm-f"><label for="pmName">Your name</label><input id="pmName" name="Name" autocomplete="name" required></div>
@@ -362,16 +365,24 @@ document.querySelectorAll('[data-party]').forEach(function(a){a.addEventListener
 m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close);});
 m.addEventListener('click',function(e){if(e.target===m)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
-if(location.hash==='#party')open();
+var PARTY_DESK='https://script.google.com/macros/s/AKfycbz4L5c-rfKw5ws_M76wvtU5ZqcvcNQdliuwmVL-ZG7aOmKu4lnQLfUqeSl7AYCpOykb1w/exec';
+var vq=(new URLSearchParams(location.search).get('venue')||'').toLowerCase(),vmap={porch:'The Porch Bar',studio:'Studio Martini Lounge',badger:'Badger Burger',victorian:'The Victorian'};
+if(vmap[vq]){var vr=f.querySelector('input[name=Location][value="'+vmap[vq]+'"]');if(vr)vr.checked=true;}
+if(location.hash==='#party'||vmap[vq])open();
 f.addEventListener('submit',function(e){
 e.preventDefault();err.style.display='none';
 if(!f.checkValidity()){var bad=f.querySelector(':invalid');err.textContent=bad&&bad.name==='Location'?'Please pick where you would like to host your event.':'Please fill in all the fields so June has what she needs.';err.style.display='block';bad&&bad.focus();return;}
 var btn=f.querySelector('.pm-send');btn.disabled=true;btn.textContent='Sending...';
 var data=Object.fromEntries(new FormData(f).entries());
+function ok(){f.reset();f.style.display='none';done.style.display='block';}
+function backup(){
 data._subject='Party Request: '+data.Location+' on '+data.Date+' ('+data.Guests+' guests)';
 data._cc='mrmark4729@gmail.com,bernardbeenen@sbcglobal.net';data._template='table';data._captcha='false';
-fetch('https://formsubmit.co/ajax/jndkuka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-.then(function(r){return r.json();}).then(function(j){if(j.success==='true'||j.success===true){f.reset();f.style.display='none';done.style.display='block';}else{throw new Error(j.message||'fail');}})
+return fetch('https://formsubmit.co/ajax/jndkuka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json();}).then(function(j){if(j.success==='true'||j.success===true)ok();else throw new Error('fail');});}
+fetch(PARTY_DESK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'submit',venue:data.Location,name:data.Name,phone:data.Phone,email:data.email,date:data.Date,time:data['Start time'],guests:data.Guests,occasion:data.Occasion,details:data.Details,_honey:data._honey})})
+.then(function(r){return r.json();}).then(function(j){if(j&&j.ok)ok();else return backup();})
+.catch(function(){return backup();})
 .catch(function(){err.textContent='Something went wrong sending your request. Please try again, or call us at (262) 378-3001.';err.style.display='block';})
 .finally(function(){btn.disabled=false;btn.textContent='Send My Request';});
 });
