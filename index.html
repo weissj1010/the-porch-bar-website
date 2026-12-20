@@ -369,7 +369,7 @@ if(!f.checkValidity()){var bad=f.querySelector(':invalid');err.textContent=bad&&
 var btn=f.querySelector('.pm-send');btn.disabled=true;btn.textContent='Sending...';
 var data=Object.fromEntries(new FormData(f).entries());
 data._subject='Party Request: '+data.Location+' on '+data.Date+' ('+data.Guests+' guests)';
-data._cc='mrmark4729@gmail.com';data._template='table';data._captcha='false';
+data._cc='mrmark4729@gmail.com,bernardbeenen@sbcglobal.net';data._template='table';data._captcha='false';
 fetch('https://formsubmit.co/ajax/jndkuka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
 .then(function(r){return r.json();}).then(function(j){if(j.success==='true'||j.success===true){f.reset();f.style.display='none';done.style.display='block';}else{throw new Error(j.message||'fail');}})
 .catch(function(){err.textContent='Something went wrong sending your request. Please try again, or call us at (262) 378-3001.';err.style.display='block';})
