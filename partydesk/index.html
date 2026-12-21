@@ -23,7 +23,7 @@ button{cursor:pointer}
 /* Login */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 20%,#8e2a37,#3a0f16 70%)}
 .lbox{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:32px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.lbox img{height:64px}
+.logos{display:flex;align-items:center;justify-content:center;gap:14px}.logos img{height:54px;max-width:30%;object-fit:contain}.logos img.bb{height:44px;background:#0d0b0b;border-radius:8px;padding:6px 8px}
 .lbox h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:42px;letter-spacing:1px;margin:10px 0 2px;color:var(--maroon)}
 .lbox p{margin:0 0 20px;color:var(--muted);font-size:14px}
 .lbox input{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:10px;font-size:17px;text-align:center}
@@ -122,7 +122,7 @@ textarea.fld{min-height:70px;resize:vertical}
 
 <section id="login">
   <div class="lbox">
-    <img src="../images/porch-logo.png" alt="The Porch Bar">
+    <div class="logos"><img src="../images/porch-logo.png" alt="The Porch Bar"><img src="../images/studio-martini-logo.png" alt="Studio Martini Lounge"><img class="bb" src="../images/badger-logo.png" alt="Badger Burger"></div>
     <h1>Party Desk</h1>
     <div id="stepPass">
       <p>Party requests for The Porch Bar, Studio Martini Lounge, Badger Burger and The Victorian.</p>
