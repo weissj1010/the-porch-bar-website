@@ -33,7 +33,7 @@ button{cursor:pointer}
 .btn.ghost{background:#fff;color:var(--maroon);border:1.5px solid var(--maroon)}
 .btn:disabled{opacity:.6}
 .lerr{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
-.who{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .who button{flex:1;padding:12px 0;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700}
 .who button:hover{border-color:var(--maroon);color:var(--maroon)}
 
@@ -133,7 +133,7 @@ textarea.fld{min-height:70px;resize:vertical}
     </div>
     <div id="stepWho" class="hide">
       <p>Who's using this phone? This puts your name on the requests you claim.</p>
-      <div class="who"><button data-who="June">June</button><button data-who="Mark">Mark</button><button data-who="Bernie">Bernie</button></div>
+      <div class="who"><button data-who="June">June</button><button data-who="Mark">Mark</button><button data-who="Bernie">Bernie</button><button data-who="Jonathan">Jonathan</button></div>
     </div>
     <div class="lerr" id="lerr"></div>
   </div>
@@ -179,7 +179,7 @@ var VENUES = [
   {name:'The Victorian', short:'Victorian', color:'var(--victorian)'}
 ];
 var STATUSES = ['New','Contacted','Quoted','Deposit Paid','Booked','Done','Lost'];
-var OWNERS = ['June','Mark','Bernie'];
+var OWNERS = ['June','Mark','Bernie','Jonathan'];
 var OCCASIONS = ['Birthday','Graduation','Bridal or Bachelorette','Rehearsal Dinner','Work Event','Holiday Party','Celebration of Life','Fundraiser','Other'];
 
 var state = {pass:'', me:'', items:[], venue:'all', tab:'todo', q:'', loading:false};
