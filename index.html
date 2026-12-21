@@ -300,7 +300,7 @@ html{scroll-behavior:smooth}
 var h=[[12,18],[15,21],[15,21],[15,21],[15,21],[12,24],[12,24]];
 var n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));
 var d=h[n.getDay()],hr=n.getHours()+n.getMinutes()/60,f=function(x){return x===12?'noon':x===24?'midnight':(x>12?x-12:x)+' PM'};
-var md=(n.getMonth()+1)+'-'+n.getDate(),closed=(md==='12-24'||md==='12-25');if(md==='12-31')d=[15,25];f=function(x){return x===12?'noon':x===24?'midnight':x===25?'1 AM':(x>12?x-12:x)+' PM'};var open=!closed&&hr>=d[0]&&hr<d[1];var txt=closed?'Closed today. Merry Christmas!':(open?'Open now until '+f(d[1]):'Open today '+f(d[0])+' to '+f(d[1]));el.textContent=txt;var hl=document.getElementById('heroLive');if(hl){hl.textContent=txt;if(!open)hl.previousElementSibling.style.background='#D9B48C';}
+var md=(n.getMonth()+1)+'-'+n.getDate(),closed=(md==='12-24'||md==='12-25');f=function(x){return x===12?'noon':x===24?'midnight':x===25?'1 AM':(x>12?x-12:x)+' PM'};var open=!closed&&hr>=d[0]&&hr<d[1];var txt=closed?'Closed today. Merry Christmas!':(open?'Open now until '+f(d[1]):'Open today '+f(d[0])+' to '+f(d[1]));el.textContent=txt;var hl=document.getElementById('heroLive');if(hl){hl.textContent=txt;if(!open)hl.previousElementSibling.style.background='#D9B48C';}
 var dot=document.getElementById('dot');if(dot)dot.style.background=open?'#7BCB8C':'#D9B48C';})();
 </script>
 <script>
