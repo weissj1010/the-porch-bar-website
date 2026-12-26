@@ -150,7 +150,6 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px;">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px;">
 <div class="hx-chips hx-fade" style="--d:.05s"><span class="hx-chip hx-live"><b></b><span id="heroLive">Open today 3 PM to 9 PM</span></span><a class="hx-chip hx-orn" href="https://www.paypal.com/donate/?hosted_button_id=2LPLNCZGPTG7J" target="_blank" rel="noopener">Hang an ornament for the dogs <em>$10 / $15</em></a></div>
-<!-- HOLIDAY-NOTE --><div class="hx-fade holiday-note" data-until="2026-12-26" style="--d:.08s;align-self:flex-start;background:#8E2B2B;color:#FFF;border:1px solid #D9B48C;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:700;line-height:1.4;">Closed Christmas Eve (Thu 12/24) and Christmas Day (Fri 12/25). Back open Saturday at noon. Merry Christmas!</div><!-- /HOLIDAY-NOTE -->
 <!-- NYE-NOTE --><div class="hx-fade nye-note" data-from="2026-12-26" data-until="2027-01-02" style="--d:.08s;align-self:flex-start;background:#1E1A12;color:#F2E2B8;border:1px solid #D9B48C;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:700;line-height:1.4;">Open late on New Year's Eve, 3 PM to 1 AM. New Year's Day, noon to midnight.</div><!-- /NYE-NOTE -->
 <span class="hx-fade" style="--d:.1s;font-size: 13px; font-weight: 800; letter-spacing: 0.3em; color: #D9B48C;">MUKWONAGO, WI</span>
 <h1 style="margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 104px; line-height: 0.88; letter-spacing: 0.01em; text-shadow: 0 4px 30px rgba(0,0,0,.35);" aria-label="Good drinks are better with good people"><span class="w" style="--i:0">Good</span> <span class="w" style="--i:1">drinks</span> <span class="w" style="--i:2">are</span> <span class="w" style="--i:3">better</span> <span class="w" style="--i:4">with</span> <span class="w glow" style="--i:5">good</span> <span class="w glow" style="--i:6">people</span></h1>
@@ -276,7 +275,6 @@ html{scroll-behavior:smooth}
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px; border-bottom: 1px solid #E2D7CA; padding-bottom: 10px;"><span style="font-weight: 600;">Fri and Sat</span><span>Noon to midnight</span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px;"><span style="font-weight: 600;">Sunday</span><span>Noon to 6 PM</span></div>
 <!-- NYE-NOTE --><div class="nye-note" data-from="2026-12-26" data-until="2027-01-02" style="margin-top:6px;background:#F6EFE0;border:1px solid #D9B48C;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;color:#3A1A1E;"><strong style="color:#8E4A4A;">New Year's hours:</strong> Thu 12/31, 3 PM to 1 AM. Fri 1/1, noon to midnight.</div><!-- /NYE-NOTE -->
-<!-- HOLIDAY-NOTE --><div class="holiday-note" data-until="2026-12-26" style="margin-top:6px;background:#F6E9E4;border:1px solid #D9A9A0;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;color:#3A1A1E;"><strong style="color:#8E2B2B;">Holiday hours:</strong> Closed Thu 12/24 (Christmas Eve) and Fri 12/25 (Christmas Day). Open late on New Year's Eve, 3 PM to 1 AM. New Year's Day, noon to midnight.</div><!-- /HOLIDAY-NOTE -->
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px;">
 <span style="font-size: 13px; font-weight: 800; letter-spacing: 0.3em; color: #8E4A4A;">GET IN TOUCH</span>
@@ -392,7 +390,6 @@ fetch(PARTY_DESK,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-
 });
 })();
 </script>
-<!-- HOLIDAY-NOTE --><script>(function(){var t=new Date();document.querySelectorAll(".holiday-note").forEach(function(e){var u=new Date(e.getAttribute("data-until")+"T00:00:00");if(t>=u)e.style.display="none";});})();</script><!-- /HOLIDAY-NOTE -->
 <!-- NYE-NOTE --><script>(function(){var t=new Date();document.querySelectorAll(".nye-note").forEach(function(e){var f=new Date(e.getAttribute("data-from")+"T00:00:00"),u=new Date(e.getAttribute("data-until")+"T00:00:00");if(t<f||t>=u)e.style.display="none";});})();</script><!-- /NYE-NOTE -->
 </body>
 </html>
